@@ -1,7 +1,7 @@
 const json=(x,status=200)=>Response.json(x,{status,headers:{'Cache-Control':'no-store'}});
 const token=()=>crypto.randomUUID()+crypto.randomUUID();
 const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max?v:min;
-export function sanitizeInput(v={}){v=v&&typeof v==='object'?v:{};const out={};for(const k of ['x','y','angle'])out[k]=Number.isFinite(v[k])?Math.max(-7,Math.min(7,v[k])):0;for(const k of ['shoot','dash','skill','throw','swap','reload','openChest','campInteract','interact'])out[k]=v[k]===true;if(v.command&&Number.isInteger(v.command.id)&&['shop','machine','equip','card','slot'].includes(v.command.type))out.command={id:v.command.id,type:v.command.type,value:typeof v.command.value==='string'?v.command.value.slice(0,40):int(v.command.value,0,1000000)};return out;}
+export function sanitizeInput(v={}){v=v&&typeof v==='object'?v:{};const out={};for(const k of ['x','y','angle'])out[k]=Number.isFinite(v[k])?Math.max(-7,Math.min(7,v[k])):0;for(const k of ['pilot','shoot','dash','skill','throw','swap','reload','openChest','campInteract','interact'])out[k]=v[k]===true;if(v.command&&Number.isInteger(v.command.id)&&['shop','machine','equip','card','slot','route','unmod'].includes(v.command.type))out.command={id:v.command.id,type:v.command.type,value:typeof v.command.value==='string'?v.command.value.slice(0,40):int(v.command.value,0,1000000)};return out;}
 export function normalizeCode(code){return String(code||'').trim().toUpperCase().replace(/[（]/g,'(').replace(/[）]/g,')')}
 const letters='ABCDEFGHJKLMNPQRSTUVWXYZ',digits='0123456789',symbols='!@#$%+';
 const choose=s=>s[crypto.getRandomValues(new Uint32Array(1))[0]%s.length];
